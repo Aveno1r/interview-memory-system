@@ -1,0 +1,10 @@
+1. 实体类使用Lombok注解
+2. 项目目录分级需要明确 例如：
+   - controller
+   - service
+   - serviceImpl
+   - mapper
+   - model
+   - util
+   - config
+   - exception

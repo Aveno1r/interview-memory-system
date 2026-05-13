@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS card (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(128) NOT NULL,
+    question VARCHAR(1000) NOT NULL,
+    answer VARCHAR(4000) NOT NULL,
+    tag VARCHAR(64) NOT NULL,
+    difficulty VARCHAR(32) NOT NULL,
+    create_time TIMESTAMP NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_card (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL DEFAULT 1,
+    card_id BIGINT NOT NULL,
+    next_review_time TIMESTAMP NOT NULL,
+    interval_day INT NOT NULL,
+    ease_factor DECIMAL(5,2) NOT NULL DEFAULT 2.50,
+    review_count INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS review_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL DEFAULT 1,
+    card_id BIGINT NOT NULL,
+    result INT NOT NULL,
+    review_time TIMESTAMP NOT NULL
+);

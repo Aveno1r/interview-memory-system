@@ -1,0 +1,192 @@
+:root {
+  color: #1f2937;
+  background: #eef2f7;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto 22px;
+  max-width: 1280px;
+}
+
+.eyebrow {
+  color: #667085;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 720;
+}
+
+h2 {
+  font-size: 17px;
+  font-weight: 680;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.workspace {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(300px, 380px) minmax(360px, 1fr);
+  grid-template-areas:
+    "create review"
+    "list review";
+  margin: 0 auto;
+  max-width: 1280px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d7deea;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.create-panel {
+  grid-area: create;
+}
+
+.review-panel {
+  grid-area: review;
+}
+
+.list-panel {
+  grid-area: list;
+}
+
+.panel-title {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.panel-title .el-tag {
+  margin-left: auto;
+}
+
+.form-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 128px;
+}
+
+.review-card,
+.library-card {
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+.review-card {
+  background: #fbfcfe;
+}
+
+.library-card {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.card-meta {
+  align-items: center;
+  color: #667085;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.library-card .card-meta {
+  justify-content: flex-end;
+  margin-bottom: 0;
+  min-width: 128px;
+}
+
+.question {
+  color: #344054;
+  line-height: 1.7;
+  margin: 10px 0 12px;
+  white-space: pre-wrap;
+}
+
+.answer {
+  color: #475467;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.library-card p {
+  color: #667085;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .topbar {
+    margin-bottom: 16px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "create"
+      "review"
+      "list";
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row,
+  .library-card {
+    display: block;
+  }
+
+  .library-card .card-meta {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+}
